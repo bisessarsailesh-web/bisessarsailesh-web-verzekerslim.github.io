@@ -1,0 +1,35 @@
+---
+title: Verzekeringen vergelijken
+description: Vergelijk premies van verschillende maatschappijen per verzekeringscategorie en regio.
+---
+
+## Overzicht
+
+Op `/vergelijkingen` vergelijk je verzekeringspremies van verschillende maatschappijen, per **regio** en per **categorie**:
+
+- **Motor**, **Reis**, **Woon**, **Leven**
+- Regio's: Suriname, Aruba, Curaçao, Bonaire, Trinidad & Tobago, Jamaica, Guyana, Frans-Guyana
+
+De pagina haalt de data op via `getCompaniesFn` en `getQuotesFn`, die eerst kijken of er in de database (`companies`- en `premiums`-tabellen) daadwerkelijk premies staan voor de gekozen combinatie van regio en categorie. Is dat zo, dan komt de data live uit de database. Staan er nog geen premies voor die combinatie, dan valt het systeem automatisch terug op voorbeelddata, zodat de pagina nooit leeg is.
+
+## Wat kun je hier doen?
+
+- **Regio en categorie kiezen** — via de filters bovenaan de pagina.
+- **Vergelijkingskaarten bekijken** — elke maatschappij die premies heeft voor de gekozen combinatie krijgt een eigen kaart, met:
+  - Logo (of een letter-badge als er geen logo is geüpload) en naam
+  - Een label als "beste prijs", "beste dekking" of "populair", indien van toepassing
+  - De **rating** — het gemiddelde van alle gebruikersreviews voor die maatschappij; heeft de maatschappij nog geen reviews, dan wordt een vaste standaardwaarde getoond
+  - Het eigen risico en de dekkingen (als badges)
+  - De premie per maand
+- **Doorklikken** — elke kaart heeft knoppen naar:
+  - **"Reviews"** — opent de maatschappij-pagina direct op het reviews-tabblad
+  - **"Bekijk opties"** — opent de maatschappij-pagina op het premies-tabblad, met de gekozen categorie alvast gemarkeerd
+  - **"Website"** — opent de officiële website van de maatschappij in een nieuw tabblad (alleen zichtbaar als er een website bekend is)
+
+:::note
+De rating die je hier ziet is dezelfde als op de [maatschappij-detailpagina](/maatschappijen) en in het [admin-dashboard](/admin/dashboard) — overal wordt hetzelfde gemiddelde van de reviews gebruikt, met dezelfde terugval-regel.
+:::
+
+## Vanuit de premie-calculator
+
+Vanuit de [premie-calculator](/premie-calculator) kun je na een berekening direct doorklikken naar deze pagina, met de bijbehorende categorie al voorgeselecteerd.
